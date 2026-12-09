@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>zGrad depletion of Yap1-mGL, st. 27</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; background: #000; color: #ddd;
+               font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+  #wrap { position: fixed; inset: 0; display: flex; flex-direction: column; }
+  video { flex: 1 1 auto; width: 100%; height: 100%; min-height: 0; object-fit: contain; background: #000; }
+  #cap { flex: 0 0 auto; font-size: 0.8rem; line-height: 1.35; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); color: #bbb; text-align: center; }
+  #hint { position: fixed; top: calc(10px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+          background: rgba(255,255,255,0.12); padding: 6px 14px; border-radius: 20px; font-size: 0.8rem;
+          letter-spacing: 0.5px; pointer-events: none; transition: opacity 0.6s; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <video id="v" src="zgrad_hirame_st27_web.mp4" autoplay loop muted playsinline controls></video>
+  <div id="cap">Three medaka embryos at stage 27, one after the other: a homozygous <i>yap1-mGL</i> embryo without injection, a <i>hirame</i> mutant without injection, and a homozygous <i>yap1-mGL</i> embryo injected with zGrad mRNA at the one-cell stage. Acute depletion of endogenous Yap1-mGL reproduces the <i>hirame</i> phenotype. Scale bar = 200&nbsp;&micro;m.</div>
+</div>
+<div id="hint">tap for full screen</div>
+<script>
+  var v = document.getElementById('v'), hint = document.getElementById('hint');
+  function full() {
+    if (v.requestFullscreen) { v.requestFullscreen().catch(function(){}); }
+    else if (v.webkitEnterFullscreen) { v.webkitEnterFullscreen(); }
+    else if (v.webkitRequestFullscreen) { v.webkitRequestFullscreen(); }
+    v.play().catch(function(){});
+    if (hint) { hint.style.opacity = 0; }
+  }
+  document.addEventListener('click', full, { once: true });
+  document.addEventListener('touchend', full, { once: true });
+  setTimeout(function(){ if (hint) hint.style.opacity = 0; }, 6000);
+</script>
+</body>
+</html>
